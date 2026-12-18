@@ -21,6 +21,7 @@ const catalogs = {
   en: require('../locales/en.json'),
   'pt-BR': require('../locales/pt-BR.json'),
   ru: require('../locales/ru.json'),
+  vi: require('../locales/vi.json'),
 };
 const EN = require('../i18n/en.json');
 
@@ -56,7 +57,7 @@ const CJK_RE = /[\u4e00-\u9fff]/;
 
 // Catalog IDs remain supported for existing UI and runtime messages. New
 // source-text translations use the same active language and upstream dictionary.
-for (const [locale, code] of [['en', 'en'], ['pt-BR', 'pt'], ['ru', 'ru']]) {
+for (const [locale, code] of [['en', 'en'], ['pt-BR', 'pt'], ['ru', 'ru'], ['vi', 'vi']]) {
   DICTS[code] = { ...DICTS[code] };
   for (const [key, source] of Object.entries(catalogs['zh-CN'])) {
     if (/[\u4e00-\u9fff]/.test(source)) DICTS[code][source] = catalogs[locale][key];

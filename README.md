@@ -1,371 +1,331 @@
 # ApkStart
 
-[Interface translations / Traduções da interface](docs/I18N.md) · 简体中文 / English / Português (Brasil) / Русский / Tiếng Việt / Español / 日本語 / 한국어
+[Ngôn ngữ giao diện / Interface translations](docs/I18N.md) · 简体中文 / English / Português (Brasil) / Русский / Tiếng Việt / Español / 日本語 / 한국어
 
-<p align="center"><img src="docs/images/logo.png" alt="ApkStart Logo" width="160" /></p>
+<p align="center"><img src="docs/images/logo.png" alt="Logo ApkStart" width="160" /></p>
 
-[![CI](https://github.com/RoutineMiku/apkstart/actions/workflows/ci.yml/badge.svg)](https://github.com/RoutineMiku/apkstart/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/RoutineMiku/apkstart?include_prereleases&sort=semver)](https://github.com/RoutineMiku/apkstart/releases)
+[![CI](https://github.com/okhayko/apkstart/actions/workflows/ci.yml/badge.svg)](https://github.com/okhayko/apkstart/actions/workflows/ci.yml)
+[![Release (bản gốc)](https://img.shields.io/github/v/release/RoutineMiku/apkstart?include_prereleases&sort=semver)](https://github.com/RoutineMiku/apkstart/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6.svg)](#)
 
-**Windows 上的安卓应用运行器 —— 让安卓应用像 Windows 原生软件一样被安装和使用。**
+**Trình chạy app Android trên Windows — cài và mở app Android tự nhiên như phần mềm Windows.**
 
-> **English UI / 英文界面**：Settings → **Interface Language** → **English**. The UI switches immediately; the built-in manual is still Chinese-only for now.
+> **Giao diện Tiếng Việt**: Vào **Cài đặt → Ngôn ngữ giao diện → Tiếng Việt** (đổi ngay lập tức, đã dịch đủ giao diện, thông báo lỗi, bộ cài Windows và sổ tay hướng dẫn `manual.vi.html`).
 
-注：本项目为早期版本，作者自娱自乐产物，所有修改都是作者下班和休息日在处理，开源免费，不插广告，暂时也不是很好用，没有找过营销号推广，无妄之灾。
+Ghi chú từ tác giả gốc: Dự án được phát triển miễn phí, mã nguồn mở, không quảng cáo, làm ngoài giờ rảnh rỗi nên vẫn đang hoàn thiện dần.
 
-- 🖱️ **双击 .apk 即安装**：注册 .apk 文件关联后，在资源管理器里双击 APK，自动解析 → 安装 → 生成桌面图标，全程无需打开任何模拟器界面。
-- 🧩 **每个应用一个桌面图标**：图标从 APK 内部离线提取并转为多尺寸 ICO，双击桌面图标 = 直接启动该应用，与打开一个原生 Windows 软件的体验一致。
-- 🪟 **应用就是一个窗口**：运行时以**带窗口**模式启动（无头模式下 Android 不出 VSYNC，应用进程活着但屏幕上是空的），ApkStart 把这块窗口改标题、换真实应用图标、按竖屏比例摆好位置，就是一个独立应用窗口；**全屏**铺满屏幕高度并居中，**窗口模式**可自由拖动缩放且按应用记忆尺寸。
-- 🔍 **能被 Windows 搜到**：安装后同时创建桌面 + 开始菜单（`程序\ApkStart\`）快捷方式，按应用名在开始菜单搜索即可直达，任务栏按应用分组。
-- 📁 **数据互通**：`%USERPROFILE%\ApkStartShared` ↔ 安卓内 `/sdcard/ApkStartShared` 持续双向同步，安卓应用存下的文件直接出现在本机。
-- 🪶 **极致轻量**：壳层本身零第三方依赖（连 ZIP / PNG / ICO / AXML 解析都是手写的），运行时按需拉起，空闲自动回收；也可以完全复用你机器上已有的安卓运行时，额外占用为零。
+- 🖱️ **Bấm đúp file `.apk` là cài ngay**: Khi bật gắn đuôi `.apk`, chỉ cần bấm đúp file APK trong File Explorer để tự đọc thông tin → cài app → tạo biểu tượng ngoài Desktop, không cần mở màn hình giả lập rườm rà.
+- 🧩 **Mỗi app một biểu tượng riêng**: Tự lấy biểu tượng từ bên trong file APK, chuyển thành file ICO nhiều kích thước; bấm đúp ngoài Desktop là mở thẳng app như phần mềm Windows.
+- 🪟 **Mỗi app là một cửa sổ riêng**: Runtime Android chạy ở chế độ có cửa sổ (chế độ ẩn hoàn toàn không xuất VSYNC nên màn hình bị trống). ApkStart tự đổi tiêu đề, thay biểu tượng thật của app và canh tỷ lệ dọc chuẩn; chế độ **Toàn màn hình** kéo cao hết màn hình và căn giữa, còn **Cửa sổ** cho kéo thả, đổi cỡ và nhớ kích thước riêng theo từng app.
+- 🔍 **Tìm được trong Windows Search**: Sau khi cài sẽ tạo shortcut ở cả Desktop và Start Menu (`Programs\ApkStart\`), gõ tên app trong Start là mở ngay, thanh Taskbar nhóm riêng theo từng app.
+- 📁 **Chia sẻ file hai chiều**: Thư mục `%USERPROFILE%\ApkStartShared` trên Windows đồng bộ liên tục với `/sdcard/ApkStartShared` trong Android, lưu file ở Android là thấy ngay trên máy tính.
+- 🪶 **Siêu nhẹ**: Phần vỏ không dùng thêm thư viện nặng bên ngoài (đến cả phần đọc ZIP / PNG / ICO / AXML cũng tự viết tay), tự bật runtime khi cần và tự nghỉ khi rảnh; hoặc dùng chung runtime Android có sẵn mà không tốn thêm dung lượng.
 
-![主界面](docs/images/app.png)
+![Màn hình chính](docs/images/app.png)
 
 ```
 ┌────────────────────────────────────────────────────────────┐
-│  桌面图标（真实应用图标 .lnk）                              │
-│      │  双击                                               │
+│  Biểu tượng Desktop (shortcut .lnk dùng icon thật của app) │
+│      │  Bấm đúp                                            │
 │      ▼                                                     │
-│  ApkStart.exe --launch <包名>                              │
-│      │  运行时未启动？→ 自动拉起（Android Emulator + API34）│
+│  ApkStart.exe --launch <tên-gói>                           │
+│      │  Runtime chưa chạy? → Tự bật (Android Emulator API34)│
 │      ▼                                                     │
-│  按系统解析出的 LAUNCHER 入口启动（不是 APK 里的主 Activity）│
-│      │  存活观察 18 秒，闪退自动重试 / 重置数据 / 补权限     │
+│  Mở đúng cổng LAUNCHER hệ thống (không đoán bừa Activity)  │
+│      │  Theo dõi 18 giây, tự mở lại / đặt lại / cấp quyền  │
 │      ▼                                                     │
-│  模拟器窗口 = 应用窗口（改标题、换图标、竖屏比例、全屏居中） │
+│  Cửa sổ giả lập = Cửa sổ app (đổi tên, đổi icon, canh cỡ)  │
 └────────────────────────────────────────────────────────────┘
 ```
 
-## 下载即用（不想编译）
+## Tải về dùng ngay (không cần tự build)
 
-两个源内容一致，国内建议用 Gitee：
+Có thể tải bản phát hành từ repo gốc (hai nguồn giống hệt nhau):
 
-- GitHub：[github.com/RoutineMiku/apkstart/releases](https://github.com/RoutineMiku/apkstart/releases)
-- Gitee：[gitee.com/daily-miku/apkstart/releases](https://gitee.com/daily-miku/apkstart/releases)（国内直连快得多）
+- GitHub (bản gốc): [github.com/RoutineMiku/apkstart/releases](https://github.com/RoutineMiku/apkstart/releases)
+- Gitee (bản gốc): [gitee.com/daily-miku/apkstart/releases](https://gitee.com/daily-miku/apkstart/releases)
 
-安装包（三种形态，内容与版本号完全一致）：
+Các dạng bản cài (cùng tính năng và số phiên bản):
 
-| 形态 | 文件名 | 何时选它 |
+| Dạng bản cài | Tên file | Khi nào nên chọn |
 |---|---|---|
-| 商店版 | `ApkStart_<四段版本>_x64.msix` | 从 Microsoft Store 装。内置完整运行时，装完不联网；自更新交给商店 |
-| 完整便携版 | `ApkStart-v*-win64-full.zip`（约 830 MB，解压 ~1.3 GB） | **不想装、也不想等下载**：解压即用，运行时（模拟器 + 系统镜像）全在包里 |
-| 安装版 | `ApkStart-v*-Setup.exe`（约 1.3 GB） | 想要桌面/开始菜单快捷方式、卸载项 |
-| 轻量便携版 | `ApkStart-v*-win64-portable.zip`（96 MiB，解压 ~227 MB） | 只想先试试，首次启动再联网下载运行时 |
+| Bản Microsoft Store | `ApkStart_<4-số-phiên-bản>_x64.msix` | Cài từ Microsoft Store. Gói sẵn toàn bộ runtime Android, không cần tải thêm; tự cập nhật qua Store |
+| Bản chạy liền đầy đủ | `ApkStart-v*-win64-full.zip` (~830 MB, giải nén ~1.3 GB) | **Không muốn cài, không muốn chờ tải**: giải nén là chạy, có sẵn cả runtime (emulator + image hệ thống) |
+| Bản cài đặt EXE | `ApkStart-v*-Setup.exe` (~1.3 GB) | Muốn có bộ cài chuẩn, shortcut Desktop / Start Menu và mục gỡ cài đặt |
+| Bản chạy liền gọn nhẹ | `ApkStart-v*-win64-portable.zip` (96 MiB, giải nén ~227 MB) | Muốn tải nhanh để thử trước, lần mở đầu mới tự tải runtime từ mạng |
 
-> 所有形态的 `ApkStart.exe` 都写入了**品牌图标 + 版本资源**（FileDescription = `ApkStart 安卓应用运行器`，
-> CompanyName = `RoutineMiku`，版本与 `package.json` 同步），不再是 Electron 的默认图标和 `33.x` 版本号。
-> 自己从源码打包时：`npm run pack`（轻量）/ `npm run pack:full`（完整）/ `npm run build:msix`（商店包）。
+> Mọi bản `ApkStart.exe` đều được gắn **biểu tượng và thông tin phiên bản riêng** (FileDescription = `ApkStart`,
+> CompanyName = `RoutineMiku`, phiên bản đồng bộ theo `package.json`), không còn dùng icon mặc định của Electron.
+> Khi tự đóng gói từ mã nguồn: `npm run pack` (bản gọn) / `npm run pack:full` (bản đầy đủ) / `npm run build:msix` (gói Store).
 
-### 画面铺满是怎么做到的
+### Cách làm màn hình khớp tỷ lệ, không viền đen
 
-模拟器的**物理面板方向**（`hw.lcd.width/height`）就是画面的真实形状。面板方向和应用自己声明的
-`screenOrientation` 不一致时，Android 只会给应用一个信箱式的中间窄条 —— 两侧补黑，换窗口大小、
-改 `wm size`、改 letterbox 样式都填不满（这套组合逐项试过，见 `src/core/apk.js` 的注释）。
+**Hướng khung hình vật lý** của giả lập (`hw.lcd.width/height`) quyết định hình dạng thật của màn hình Android. Nếu hướng khung hình lệch với thuộc tính `screenOrientation` mà app khai báo, Android sẽ ép app vào một dải hẹp ở giữa kèm viền đen hai bên — dù có kéo cửa sổ hay đổi `wm size` cũng không lấp đầy được (chi tiết xem ghi chú trong `src/core/apk.js`).
 
-所以 ApkStart 在**安装 APK 时离线解析 `AndroidManifest.xml`**，统计出这个应用天然是横屏还是竖屏
-（启动 Activity 加权；全 `sensor` / `fullSensor` 的会在首次运行后再问安卓要一次实际值），存进
-`apps.json`，启动时按它选面板：
+Vì vậy, khi cài APK, ApkStart **đọc sẵn `AndroidManifest.xml` ngay trên máy** để xác định app mặc định nằm ngang hay dọc (ưu tiên Activity mở chính; app xoay tự do `sensor` / `fullSensor` sẽ hỏi lại Android ở lần chạy đầu), lưu vào `apps.json` để chọn đúng khung hình khi mở:
 
-- 红果短剧这类竖屏应用 → 竖屏面板 720×1280，正立、铺满、density 190（sw606dp）同时给出平板排版；
-- 墨读这类横屏应用 → 横屏面板 1280×720，正立、铺满。
+- App màn hình dọc (như Hongguo Short Drama) → khung dọc 720×1280, đứng thẳng, kín màn hình, mật độ 190 dpi (`sw606dp`) giúp hiện bố cục máy tính bảng;
+- App màn hình ngang → khung ngang 1280×720, nằm ngang chuẩn, kín màn hình.
 
-只有「面板方向和应用方向不一致」的那一次才重启运行时（约 40 秒，标题栏会给出提示），
-之后同方向的应用都是秒进。标题栏的旋转按钮会把这个应用的方向**记住**（其它应用不受影响），
-设置 → 应用窗口 → 屏幕方向可以改成「强制横屏 / 强制竖屏」。
+Chỉ lần nào chuyển giữa app dọc và app ngang thì runtime Android mới cần khởi động lại (khoảng 40 giây, thanh tiêu đề sẽ báo rõ); mở tiếp các app cùng hướng sau đó sẽ vào ngay tức thì. Nút xoay trên thanh tiêu đề sẽ **nhớ riêng** hướng xoay của app đó (không ảnh hưởng app khác), hoặc bạn chỉnh cố định trong **Cài đặt → Cửa sổ app → Hướng màn hình**.
 
-排版由「逻辑密度」决定：720 宽按 190dpi 算等于 **606dp**，正好越过 Android 的 600dp 平板断点，
-红果短剧的双列剧集页、设置页分栏都只在这个密度下出现（镜像默认 320dpi 只有 360dp，是手机排版）。
-这就是设置里的「平板排版」开关，默认打开；关掉会回到手机排版。
+Bố cục giao diện phụ thuộc vào mật độ logic: chiều rộng 720 ở 190 dpi cho ra **606 dp**, vượt mốc 600 dp của máy tính bảng Android nên hiện giao diện chia cột gọn gàng (mặc định 320 dpi của image gốc chỉ được 360 dp kiểu điện thoại). Tùy chọn **Bố cục máy tính bảng** mặc định bật sẵn trong Cài đặt; tắt đi sẽ về kiểu điện thoại chữ to hơn.
 
-### 在线更新（自动选较快的源）
+### Cập nhật trực tuyến (tự chọn máy chủ nhanh nhất)
 
-设置 → **软件更新** → 「检查更新」，或托盘右键 → 「检查更新」。发现新版本后点「立即更新」即可。
+Vào **Cài đặt → Cập nhật phần mềm → Kiểm tra cập nhật**, hoặc bấm chuột phải biểu tượng khay hệ thống → **Kiểm tra cập nhật**. Có bản mới chỉ cần bấm **Cập nhật ngay**.
 
-- 安装版下载 `ApkStart-v*-Setup.exe` 静默安装；
-- 轻量版下载 `ApkStart-v*-win64-portable.zip`，解压后覆盖**程序目录**——运行时目录（`%APPDATA%\apkstart\runtime`）、已装应用与快照都不在程序目录里，所以更新不会丢东西；
-- 替换动作由一段独立 PowerShell 脚本完成（等主进程退出 → 覆盖 → 重新拉起），**不会出现「请手动关闭程序」的弹窗**，也不会在桌面上残留模拟器窗口。
+- Bản cài đặt EXE sẽ tải `ApkStart-v*-Setup.exe` và tự cài đè êm;
+- Bản gọn nhẹ tải `ApkStart-v*-win64-portable.zip`, giải nén đè vào **thư mục chạy app** — còn thư mục runtime (`%APPDATA%\apkstart\runtime`), app đã cài và bản lưu nhanh nằm tách riêng nên không bị mất dữ liệu;
+- Việc thay file do một script PowerShell riêng lo (chờ app chính đóng → chép đè → mở lại), **không hiện hộp thoại bắt tự tắt app** và không làm sót cửa sổ giả lập.
 
-更新链路不是死连 GitHub，而是**每次现测现选**：
+Mỗi lần cập nhật đều đo tốc độ thật để chọn nguồn tốt nhất:
 
-1. 同时问 GitHub 与 Gitee 的最新版本，取版本号更高的那个（一个源超时/被墙不影响另一个）；
-2. 把「源站直连 / Gitee 同名资产 / 镜像前缀」列成候选，每个地址真下 256KB 测速，
-   只算「收到首字节之后」的吞吐（握手时间不计入，否则高延迟大带宽的源会被误判成慢）；
-3. 按实测速度排序，用最快的那条分块并行下载；失败自动换下一条。
+1. Hỏi đồng thời phiên bản mới nhất trên GitHub và Gitee, lấy bản mới hơn (một nguồn chậm hay bị chặn không làm hỏng nguồn kia);
+2. Xếp danh sách địa chỉ tải (tải thẳng GitHub / Gitee / link gương tăng tốc), tải thử 256 KB ở mỗi nguồn và chỉ tính tốc độ sau khi nhận byte đầu tiên;
+3. Xếp theo tốc độ thực tế, chia luồng tải song song từ nguồn nhanh nhất; nếu đứt giữa chừng tự chuyển sang nguồn kế tiếp.
 
-设置里的「下载与更新源」可以强制只用某一边（企业网络只放行一个域名时用），
-也可以关掉公共加速镜像、或改用自建镜像前缀。Gitee 附件单文件上限 100MB，
-便携包换用 7-Zip 的 deflate（`-mx=9`）压缩后是 **95.0MB**，所以 Gitee 上也是
-一个能直接双击解压的整包（以前要切成 `.part1/.part2` 手工拼接，那版已经废弃）。
-两个源的同名包体积并不完全一样，客户端按测速结果只挑一个源下完，不会混拼。
+Trong Cài đặt có mục **Nguồn tải & cập nhật** cho phép ép dùng một nguồn cố định (hữu ích khi mạng công ty chặn tên miền), tắt gương công cộng hoặc tự nhập địa chỉ gương riêng. Gói portable dùng 7-Zip deflate (`-mx=9`) nén xuống còn **95.0 MB** nên nằm gọn trong giới hạn 100 MB của Gitee thành 1 file duy nhất, không cần cắt nhiều phần như trước.
 
-两个仓库都是公开的，Gitee 的发行版列表匿名就能读，不需要填任何 token。
-（只有在 Gitee 限流返回 403/429 时，才需要在设置里填一个只读 token 提高额度。）
+Cả hai kho phát hành đều mở công khai, không cần điền token (trừ khi Gitee giới hạn lượt tải trả mã 403/429 mới cần thêm token chỉ đọc trong Cài đặt).
 
+**Các tính năng mặc định bật sẵn** (không cần chỉnh tay):
 
-**开箱即有的默认行为**（不用去设置里找）：
+- Tự chạy cùng Windows, thu gọn dưới khay hệ thống; bấm đúp shortcut ngoài Desktop để mở thẳng app.
+- Cài APK xong tự tạo cả **shortcut Desktop + Start Menu**, gõ tên app trong Windows Search là thấy; shortcut bị thiếu từ bản cũ sẽ tự tạo bù khi mở app.
+- Cửa sổ app hiển thị trực tiếp (không qua stream màn hình): chế độ **Toàn màn hình** kéo cao kín màn hình và căn giữa giữ đúng tỷ lệ; chế độ **Cửa sổ** giữ khung đứng, kéo đổi cỡ tự do và nhớ riêng từng app. Nhấn `F11` hoặc chuột phải khay hệ thống để đổi nhanh.
+- Tự cấp quyền cơ bản cho app mới cài để không bị kẹt hộp thoại xin quyền; nếu app bị văng khi mở sẽ tự thử lại hoặc tự đặt lại dữ liệu app khi cần.
+- **Dùng thẳng mạng máy tính**: Android đi qua NAT của QEMU trên card mạng thật của Windows, **không cài thêm card mạng ảo hay switch ảo**, không cần driver mạng và không cần chỉnh cấu hình mạng Windows.
 
-- 开机自动启动，常驻托盘；双击桌面图标直接进应用。
-- 安装 APK 后自动创建**桌面 + 开始菜单**两份快捷方式，Windows 搜索能直接搜到应用名；老版本漏建的会在启动时自动补齐。
-- 应用窗口是原生渲染（非投屏）：**全屏**铺满屏幕高度并居中、保持手机比例不变形；**窗口模式**保持竖屏，可自由拖动缩放，每个应用的尺寸单独记忆。随时按 `F11` 或右键托盘切换。
-- 安装后自动授予应用申请的运行时权限，不会卡在系统授权框；应用闪退会自动重试、必要时重置应用数据后再拉起。
-- **网络直接用主机的网络**：安卓侧走 QEMU 用户态 NAT，出口复用主机的物理网卡，**不会在 Windows 上创建任何虚拟网卡 / 虚拟交换机**（不需要装驱动、也不多一个网络适配器）。不需要联网下载、不需要改任何网络设置。
+## Trang Cài đặt: chia nhóm rõ ràng, tìm kiếm nhanh
 
-## 设置页：分好类，还能搜
+Từ bản 0.6.0, trang Cài đặt được chia thành 8 nhóm bên cột trái:
 
-设置项越来越多，所以从 0.6.0 起设置页按用途分成八类，左侧一列导航：
-
-| 分类 | 装了什么 |
+| Nhóm | Nội dung bên trong |
 |---|---|
-| 常用与安装 | 运行时与环境、一键完成、开机自启、磁盘占用与清理 |
-| 显示与窗口 | 显示模式、自动全屏、屏幕方向、镜像自动旋转、平板排版、窗口承载方式、安卓系统设置 |
-| 操作与输入 | 鼠标键位、键盘映射（游戏手柄） |
-| 性能与资源 | 资源策略、画质、数据分区、系统语言、中文输入法、快照、开机预热、高级参数 |
-| 网络与下载 | 更新与下载源、公共加速镜像、下载线程数 |
-| 诊断与修复 | 本机体检 · 自动配置、驱动 · 兼容补丁、自动检测 · 智能诊断 |
-| 集成与文件 | 桌面与应用、文件互通、系统集成 |
-| 更新与关于 | 软件更新、关于 |
+| Chung & cài app | Runtime & môi trường, cài tự động, mở cùng Windows, dung lượng & dọn dẹp |
+| Hiển thị & cửa sổ | Kiểu hiển thị, tự toàn màn hình, hướng màn hình, tự xoay, bố cục máy tính bảng, kiểu cửa sổ, cài đặt Android |
+| Điều khiển & nhập liệu | Phím chuột, gán phím bàn phím (tay cầm chơi game) |
+| Tốc độ & bộ nhớ | Mức dùng tài nguyên, chất lượng hình, phân vùng dữ liệu, ngôn ngữ Android, bộ gõ, bản lưu nhanh, mở sẵn khi bật máy, tham số nâng cao |
+| Mạng & tải xuống | Nguồn cập nhật & tải về, gương tăng tốc công cộng, số luồng tải |
+| Kiểm tra & sửa lỗi | Kiểm tra máy & tự chỉnh, driver & bản vá tương thích, tự kiểm tra lỗi thông minh |
+| Tích hợp & file | Shortcut Desktop & app, chia sẻ file hai chiều, gắn vào Windows |
+| Cập nhật & giới thiệu | Cập nhật phần mềm, giới thiệu |
 
-顶部还有一个搜索框：输入「横屏」「内存」「代理」等关键词，命中项**跨分类**显示，
-不会出现「搜到了却看不见」。上次停留的分类会记住，下次打开就在原地。
+Ô tìm kiếm ở trên cùng cho phép gõ từ khóa như `ngang`, `RAM`, `proxy` để lọc kết quả **xuyên suốt cả 8 nhóm**. App cũng nhớ nhóm bạn mở gần nhất để lần sau quay lại đúng chỗ cũ.
 
-## 自动检测（自动 debug）
+## Tự kiểm tra lỗi thông minh (Auto Debug)
 
-设置 → **诊断与修复** → 「自动检测 · 智能诊断」。后台定时把机器查一遍，出问题按分类列出来：
+Vào **Cài đặt → Kiểm tra & sửa lỗi → Tự kiểm tra lỗi thông minh**. Hệ thống chạy ngầm định kỳ và gom lỗi theo nhóm:
 
-- **运行时**：上次启动失败的真实原因、引导卡死、残留锁文件、孤儿模拟器进程、快照空壳、没有硬件加速
-- **设备连接**：adb 未授权（安卓弹了「允许 USB 调试吗」没人点）、offline、运行时在跑但 adb 看不到设备
-- **存储**：磁盘余量、数据分区配置值与实际值不一致（差量盘挡住扩容）、共享目录不可写
-- **设置**：屏幕方向策略与物理面板打架、独立窗口下的自动全屏不生效
-- **网络 / 日志**：安卓侧没网、下载源不通、最近日志里的错误
+- **Runtime Android**: nguyên nhân mở lỗi lần trước, kẹt lúc khởi động, file khóa còn sót, tiến chạy giả lập bị treo ngầm, bản lưu nhanh bị rỗng, chưa bật tăng tốc phần cứng
+- **Kết nối thiết bị**: ADB chưa được cho phép (hộp thoại "Cho phép gỡ lỗi USB?" trên Android chưa được bấm), máy ngoại tuyến, runtime đang chạy nhưng ADB không thấy thiết bị
+- **Lưu trữ**: dung lượng ổ đĩa sắp đầy, kích thước phân vùng dữ liệu thực tế lệch cấu hình (do đĩa sai khác chặn tăng dung lượng), thư mục chia sẻ không ghi được
+- **Cài đặt**: hướng màn hình xung đột với khung hình vật lý, bật tự toàn màn hình khi dùng cửa sổ tách rời
+- **Mạng / File log**: bên Android mất mạng, nguồn tải không thông, lỗi mới ghi trong file log
 
-每条问题都能一键处理（重启运行时、清锁、清孤儿进程、作废快照、清理磁盘、重置安卓网络…）。
-修复后自动复检。
+Mỗi mục lỗi đều có nút xử lý ngay (mở lại runtime, xóa file khóa, tắt giả lập treo, hủy bản lưu hỏng, dọn ổ đĩa, đặt lại mạng Android…) rồi tự kiểm tra lại.
 
-两条原则：**探测失败不会被当成问题**（拿不到状态就报「不知道」，绝不瞎报），
-**只在新问题出现时提醒一次**（老问题不重复打扰，恢复了只静默记账）。
-默认每 10 分钟一次，可在同一页关掉或改间隔。
+Hai nguyên tắc hoạt động: **không báo nhầm khi chưa đọc được trạng thái** (chỉ ghi nhận "chưa rõ" thay vì đoán mò), và **chỉ nhắc 1 lần khi xuất hiện lỗi mới** (không làm phiền lặp lại). Mặc định kiểm tra 10 phút/lần, có thể tắt hoặc đổi chu kỳ ngay trên trang đó.
 
-## 从源码构建
+## Tự build từ mã nguồn
 
 ```powershell
-# 1. 安装依赖（含 Electron 运行时）
+# 1. Cài các gói phụ thuộc (bao gồm Electron)
 npm install
 
-# 2. 启动并完成运行时部署（一次性下载 adb / Android Emulator / 系统镜像）
+# 2. Chạy app và thiết lập runtime Android (tự tải adb / Android Emulator / image hệ thống lần đầu)
 npm start
 
-# 3.（可选）注册 .apk 双击安装
+# 3. (Tùy chọn) Gắn bấm đúp file .apk để cài thẳng
 npm run assoc:on
 
-# 4. 打包便携版（免安装，可直接分发）
+# 4. Đóng gói bản chạy liền gọn nhẹ (không cần cài, mang đi đâu cũng chạy)
 npm run pack
-# 产出 dist/ApkStart-win64-portable/ApkStart.exe
-# 5. 压成 zip 发布（必须用这个脚本，别用 Compress-Archive：体积会大 5MB、塞不进 Gitee）
+# File tạo ra: dist/ApkStart-win64-portable/ApkStart.exe
+
+# 5. Nén thành file zip để phát hành (nên dùng script này thay cho Compress-Archive để giảm ~5 MB)
 node build/zip.js dist/ApkStart-win64-portable ApkStart-win64-portable.zip
 ```
 
-### 单文件 EXE（内置完整运行时，装完不再联网）
+### Đóng gói file EXE cài đặt trọn bộ (gói sẵn runtime, không cần mạng sau khi cài)
 
-如果希望「一个 EXE 发出去，对方双击就能跑，不用等下载」，用这条：
+Nếu muốn gửi cho người khác 1 file cài duy nhất để cài xong là chạy ngay không cần tải thêm:
 
 ```powershell
-# 先把 engine/ 整理成可分发运行时（system.img 用 xz/LZMA2 极限压缩，3.1GB → 约 1.1GB；
-# 同时裁掉 emulator 里用不到的部分：arm64 的 QEMU、Vulkan 后端、多语言包、qsn/自检工具、VR 资源）
+# Chuẩn bị runtime để đóng gói (nén system.img bằng xz/LZMA2 từ 3.1 GB xuống ~1.1 GB;
+# lược bỏ thành phần thừa của emulator như QEMU arm64, Vulkan, gói ngôn ngữ thừa, công cụ VR)
 npm run runtime
 
-# 再打成安装版 EXE（electron-builder nsis 目标，装到当前用户目录）
+# Đóng gói file cài đặt EXE (NSIS, cài vào thư mục người dùng hiện tại)
 npm run build:exe
-# 产出 dist/release/ApkStart-<版本>-Setup.exe
+# File tạo ra: dist/release/ApkStart-<phiên-bản>-Setup.exe
 ```
 
-体积构成（实测）：Electron 约 180MB、emulator 瘦身后约 480MB、系统镜像 xz 压缩后约 1.1GB，
-最终安装包约 1.32GB（相比 gzip 方案省约 490MB）。能再压的硬下限就在 system.img 那条
-（它就是安卓系统本身，且是 verity 保护的镜像，无法从外部裁掉 GMS 组件）。
-网络默认走主机 NAT，不创建虚拟网卡，所以也不依赖任何额外驱动。
+Dung lượng thực tế: Electron ~180 MB, emulator sau khi thu gọn ~480 MB, image hệ thống nén xz ~1.1 GB, tổng file cài đặt khoảng ~1.32 GB (nhẹ hơn ~490 MB so với nén gzip). Phần `system.img` là lõi hệ điều hành Android có khóa kiểm tra toàn vẹn verity nên không thể cắt bớt GMS từ bên ngoài.
 
-首次启动会把 xz 镜像展开到 `%APPDATA%\apkstart\system-images`（约 20 秒，只做一次），
-之后每次直接复用。AVD 与已装应用固定存放在 `%APPDATA%\apkstart\avd`，
-即使便携版每次解压到临时目录也不会丢。
+Lần đầu mở app, file image xz được giải nén vào `%APPDATA%\apkstart\system-images` (~20 giây, làm 1 lần duy nhất) rồi dùng lại về sau. Dữ liệu AVD và app đã cài nằm cố định tại `%APPDATA%\apkstart\avd`, nên đổi thư mục bản chạy liền cũng không mất dữ liệu.
 
-## 运行时说明：完全独立，不依赖任何第三方模拟器
+## Về runtime Android: tự chủ hoàn toàn, không phụ thuộc giả lập khác
 
-ApkStart 是一个**自持**的项目，运行时组件全部由自己下载、校验和管理（位于 `%APPDATA%\apkstart\runtime`）。
-轻量版默认从**本项目的 GitHub Release** 下载整包（`ApkStart-runtime-*.zip`），拿不到才退回下表里的官方源：
+ApkStart là dự án **tự quản lý runtime** (`%APPDATA%\apkstart\runtime`). Bản gọn nhẹ ưu tiên tải gói runtime tổng hợp (`ApkStart-runtime-*.zip`) từ GitHub Release của bản gốc, nếu không có sẽ tự tải từ nguồn chính thức của Google:
 
-| 组件 | 来源 | 大小 | 用途 |
+| Thành phần | Nguồn tải | Dung lượng | Vai trò |
 |---|---|---|---|
-| adb（platform-tools） | dl.google.com 官方源 | ~8 MB | 安装/启动安卓应用 |
-| Android Emulator | dl.google.com 官方源（8 线程并行下载） | ~440 MB | 运行时引擎（自带设备模型与 GPU 转译） |
-| Android 14 通用系统镜像（Google Play x86_64） | dl.google.com 官方源 | 源镜像 ~3.1 GB（xz 后 ~1.1 GB） | 唯一的基础层：x86 应用、仅含 ARM 库的应用、GMS 都能跑，镜像即系统，无需安装 |
-| AEHD 驱动（可选） | dl.google.com 官方源 | ~0.2 MB | 硬件加速（或用 Windows「虚拟机平台」WHPX） |
+| `adb` (platform-tools) | `dl.google.com` chính thức | ~8 MB | Cài đặt, mở app, đồng bộ file |
+| Android Emulator | `dl.google.com` chính thức (tải 8 luồng) | ~440 MB | Bộ chạy máy ảo (kèm giả lập thiết bị & dựng hình GPU) |
+| Image Android 14 đa năng (Google Play x86_64) | `dl.google.com` chính thức | Gốc ~3.1 GB (nén xz ~1.1 GB) | Chạy cả app x86, app chỉ có thư viện ARM và dịch vụ Google |
+| Driver AEHD (tùy chọn) | `dl.google.com` chính thức | ~0.2 MB | Tăng tốc phần cứng (hoặc dùng tính năng WHPX có sẵn của Windows) |
 
-首次使用时，「运行时」页会引导完成以上部署（**一键部署**）：
-1. adb 与运行时引擎、系统镜像自动下载（官方源实测 10+ MB/s）；
-2. 部署完成后**自动开机**，之后双击桌面图标自动拉起，全程无感。
+Lần đầu mở, màn hình thiết lập sẽ tự tải và bật máy lần đầu tự động:
+1. Tải `adb`, engine emulator và image hệ thống;
+2. Cài xong tự khởi động sẵn, sau đó chỉ cần bấm đúp icon app ngoài Desktop là chạy.
 
-![运行时部署向导](docs/images/setup.png)
+![Trình hướng dẫn cài đặt runtime](docs/images/setup.png)
 
-**设备兼容性（自动处理，无需干预）**
+**Tự thích nghi theo cấu hình máy**
 
-- 没有硬件加速时自动回退软件模拟；启动失败按「渲染后端 → 加速方式 → 内存/冷启动」最多 4 组参数自动重试。
-- `-gpu` 按引擎版本自动选择（37.x 用 `software`，老版本用 `swiftshader_indirect`），不再使用已弃用的模式。
-- 内存/核心数按物理内存自动推导（2–4 GB / 2–4 核），数据分区从 16 GB 降到 4 GB；端口动态挑空闲的，中文路径自动转短路径，AVD 锁文件自动清理。
-- 失败原因会翻译成中文并附上修复建议；设置里可「导出诊断报告」。
-- 大文件下载默认 **8 线程分块 + 断点续传**，不支持 Range 的源自动回退单流。
-- **只用自带运行时，与其它模拟器无关**：ApkStart 不探测、不接管、也不驱动你机器上装的 MuMu / 雷电 / 蓝叠 / WSA；
-  装没装它们、它们怎么升级、端口怎么变，都不影响 ApkStart。设置里也不再提供「切换引擎」的选项。
-- **本机体检 · 自动配置**：装完先查一遍 CPU 虚拟化（VT-x/SVM）、Windows 虚拟机监控程序平台、
-  显卡与显存、内存和系统版本；能自动改的（内存 / 核心 / 画质 / 渲染后端）直接写进设置并固化成驱动，
-  需要管理员权限的给按钮，只能在 BIOS 里改的告诉你怎么改。见 [docs/preflight.md](docs/preflight.md)。
-- **驱动（兼容补丁）扩展**：如果某台机器必须改启动参数才跑得起来（老显卡 GLES 版本低、没开硬件加速、
-  某版驱动一开硬件渲染就崩），可以写一份 JSON 补丁：声明匹配哪些机器、命中后改哪些参数。
-  设置页里能导入、启用、导出本机模板；补丁只改白名单里的启动项，不执行任何代码。见 [docs/drivers.md](docs/drivers.md)。
+- Không có tăng tốc phần cứng sẽ tự lùi về chạy bằng CPU; nếu mở lỗi sẽ tự thử tối đa 4 bộ tham số (cách dựng hình → kiểu tăng tốc → mức RAM / mở lại từ đầu).
+- Tự chọn cờ `-gpu` theo phiên bản emulator (`software` cho bản 37.x, `swiftshader_indirect` cho bản cũ).
+- Tự tính RAM / số nhân CPU theo máy (2–4 GB / 2–4 nhân), giảm phân vùng dữ liệu mặc định từ 16 GB xuống 4 GB, tự chọn cổng trống, tự đổi đường dẫn có dấu sang tên ngắn 8.3 (nếu bật) và tự dọn file khóa AVD.
+- Thông báo lỗi đã Việt hóa kèm gợi ý sửa; có nút **Xuất báo cáo lỗi** trong Cài đặt.
+- Tải file lớn mặc định **chia 8 luồng + tải tiếp khi đứt mạng**, tự lùi về 1 luồng nếu máy chủ không hỗ trợ Range.
+- **Tách biệt hoàn toàn với giả lập khác**: ApkStart không dò, không đụng vào MuMu / LDPlayer / BlueStacks / WSA nếu máy bạn đang cài sẵn.
+- **Kiểm tra máy & tự chỉnh**: kiểm tra ảo hóa CPU (VT-x / SVM), Windows Hypervisor Platform, card màn hình, VRAM, RAM và bản Windows; phần nào tự chỉnh được sẽ lưu sẵn thành cấu hình tối ưu, phần nào cần quyền Admin có nút bấm, phần nào phải bật trong BIOS sẽ chỉ rõ cách làm (xem [docs/preflight.md](docs/preflight.md)).
+- **Bản vá tương thích (Driver JSON)**: cho phép nhập/xuất file JSON chỉnh tham số mở cho máy dùng card cũ hoặc lỗi driver cụ thể; chỉ sửa danh sách tham số cho phép, không chạy mã lạ (xem [docs/drivers.md](docs/drivers.md)).
 
-**容器式低成本运行**
+**Chạy gọn nhẹ kiểu container**
 
-- **只读基础层**：`system-images/` 全机一份，所有应用共享，不再同时存 AOSP + 兼容两套镜像。
-- **薄可写层**：单个 AVD 用差量用户数据 + 命名 quickboot 快照；关闭最后一个应用窗口后（空闲时）把内存状态存成快照，下次开机走恢复而不是冷启动。
-- **空闲预热（默认开启）**：像 WSA / 应用宝电脑版一样，ApkStart 一启动就在后台把安卓环境引导好（窗口全程隐藏），点应用时只剩一次 `am start`；代价是空闲常驻约 1 GB 内存，设置里可关闭。
-- **冷启动提速**：加速与引擎版本探测结果落盘缓存（按 exe 指纹失效）、跳过无谓的 `wmic` 进程枚举、开机探测改为自适应间隔（350ms 起）、guest 侧准备命令合并成一次 adb 往返；一次启动少等 5–10 秒。
-- **`/data` 由 ApkStart 自己造**：官方系统镜像里的 `userdata.img` 只是 1 MB 全零占位，真正的格式化原本由 SDK 工具完成 —— 直接拉 `emulator.exe` 会跳过这一步，于是 `/data` 挂不上、guest 掉进 recovery 重启循环，表现就是「等好几分钟还是打不开」。现在首次启动会自己生成一份 4 KB block、带 `ENCRYPT`（文件级加密）与 `ext_attr`（SELinux 标签）的 ext4，并用自带的 `qemu-img` + `resize2fs` 撑到配置的容量。实测冷启动 ~23 秒、命中快照 ~10 秒。
-- 快照完整性校验：保存被打断留下的空壳（只有几十字节的 `snapshot.pb`）会被识别并清理；新版 emulator 写的是 `ram.bin`（老版本是 `ram.img`），两种命名都认，不会再把刚存好的 3 GB 快照误判成空壳删掉。
-- **命令窗口彻底不出现**：qemu 的控制台窗口属于 `conhost.exe`，pid 和 qemu 对不上，靠 pid 白名单一个都藏不住；模拟器的网络守护进程 `netsimd` 还会自己再弹一个黑窗。现在改为「启动模拟器**之前**就打开常驻压制 + 按窗口类名/标题兜底（emulator / qemu / netsim）+ 开机 90 秒内 120ms 扫一次」。
-- **打开软件只看到软件界面**：模拟器主窗（`Android Emulator - apkstart5554`）永远不会单独出现在桌面上 —— 它要么被压制隐藏，要么已经被 `SetParent` 嵌进应用窗口。关掉应用窗口时会**先**把它从宿主窗口上摘下来并藏好，**再**销毁宿主（顺序反了 Windows 会把它重新挂到桌面并显示）；应用退出后窗口代理还会继续「守」最多 3 分钟，避免开机途中退出的那台模拟器在几十秒后把黑窗亮出来。
-- **按需下载**：遇到仅含 ARM 原生库的应用才会补齐通用镜像；`.apks` / `.xapk` 拆分包自动用 `install-multiple` 安装。
-- **可回收**：构建时裁掉非 x86_64 的 QEMU 目标（约 400 MB）；设置页可清理旧镜像、旧快照、锁文件和遗留 AVD。
+- **Lớp hệ thống chỉ đọc**: `system-images/` dùng chung một bản cho cả máy.
+- **Lớp ghi mỏng & bản lưu nhanh**: lưu sai khác dữ liệu người dùng và chụp RAM thành bản lưu nhanh khi tắt app cuối cùng, lần sau mở lên tiếp nối trạng thái cũ thay vì bật từ đầu.
+- **Mở sẵn khi bật máy (mặc định bật)**: vừa mở ApkStart là khởi động ngầm sẵn Android để bấm app là mở ngay; tốn khoảng ~1 GB RAM khi rảnh (tắt được trong Cài đặt).
+- **Tăng tốc khởi động từ đầu**: lưu cache kết quả kiểm tra tăng tốc, bỏ quét thừa qua `wmic`, gộp lệnh chuẩn bị bên Android thành 1 lượt ADB giúp rút ngắn 5–10 giây mỗi lần bật.
+- **Tự tạo phân vùng `/data`**: tự dựng ext4 chuẩn (block 4 KB, hỗ trợ mã hóa file `ENCRYPT` và nhãn SELinux `ext_attr`) rồi mở rộng bằng `qemu-img` + `resize2fs`, tránh lỗi kẹt recovery khi chạy thẳng `emulator.exe`. Đo thực tế: bật từ đầu ~23 giây, dùng bản lưu nhanh ~10 giây.
+- **Kiểm tra toàn vẹn bản lưu nhanh**: tự nhận cả `ram.bin` (emulator mới) và `ram.img` (bản cũ), chỉ dọn các bản lưu rỗng hỏng vài chục byte.
+- **Ẩn hoàn toàn cửa sổ đen console**: chặn sẵn cửa sổ `conhost.exe` của QEMU và `netsimd` ngay trước lúc bật giả lập.
+- **Chỉ hiện cửa sổ app**: cửa sổ gốc của emulator luôn được ẩn hoặc ghép vào cửa sổ app bằng `SetParent`, tránh bật nhầm cửa sổ đen ra Desktop khi đóng app.
+- **Tải bổ sung khi cần & hỗ trợ gói tách**: tự cài nhiều phần với `.apks` / `.xapk` qua `install-multiple`; có tùy chọn dọn image cũ, bản lưu nhanh và file khóa trong Cài đặt.
 
-## 目录结构
+## Cấu trúc thư mục
 
 ```
 apkstart/
 ├─ src/
-│  ├─ main.js              主进程：窗口/托盘/单实例/命令行分发/IPC
-│  ├─ preload.js           安全桥接
-│  ├─ ui/                  渲染层（原生 HTML/CSS/JS，无框架）
+│  ├─ main.js              Nhân chính Electron: cửa sổ / khay hệ thống / đơn thể / CLI / IPC
+│  ├─ preload.js           Cầu nối an toàn giữa nhân chính và giao diện
+│  ├─ ui/                  Giao diện (HTML/CSS/JS thuần, kèm sổ tay manual.vi.html)
+│  ├─ i18n/                Từ điển dịch theo chuỗi gốc (có sẵn vi.json đầy đủ)
+│  ├─ locales/             Danh mục thông báo theo mã khóa (có sẵn vi.json 1.422 khóa)
 │  └─ core/
-│     ├─ zip.js            极简 ZIP 读取器（按需解压）
-│     ├─ axml.js           Android 二进制 XML 解析
-│     ├─ arsc.js           resources.arsc 资源表解析（应用名/图标路径还原）
-│     ├─ apk.js            APK 元信息：包名/版本/启动 Activity/图标/ABI
-│     ├─ png.js            零依赖 PNG 编码器 + 程序图标绘制
-│     ├─ shortcut.js       多尺寸 ICO 生成 + .lnk 快捷方式
-│     ├─ assoc.js          .apk 文件关联（HKCU，免管理员）
-│     ├─ adb.js            adb 客户端（安装/启动/同步/截图/…）
-│     ├─ engine.js         运行时管理：探测/模拟器托管/空闲回收
-│     ├─ sharer.js         本机 ↔ 安卓共享目录双向同步
-│     ├─ installer.js      安装流水线编排
-│     └─ store.js          应用清单与设置持久化
-├─ engine/                 运行时组件下载缓存（emulator / system-images / platform-tools）
-├─ tools/platform-tools/   便携 adb 放置处
-├─ test/                   单元测试 + Electron 集成测试 + 冒烟截图
-├─ build/pack.js           便携版打包
-└─ scripts/assoc.js        .apk 关联命令行开关
+│     ├─ zip.js            Trình đọc ZIP gọn nhẹ (giải nén theo nhu cầu)
+│     ├─ axml.js           Đọc XML nhị phân của Android
+│     ├─ arsc.js           Đọc bảng tài nguyên resources.arsc (tên app / đường dẫn icon)
+│     ├─ apk.js            Đọc thông tin APK: tên gói / phiên bản / Activity / icon / ABI
+│     ├─ png.js            Mã hóa PNG và vẽ icon app
+│     ├─ shortcut.js       Tạo icon ICO nhiều cỡ + shortcut .lnk
+│     ├─ assoc.js          Gắn đuôi file .apk (HKCU, không cần quyền Admin)
+│     ├─ adb.js            Giao tiếp ADB (cài / mở / đồng bộ / chụp màn hình / …)
+│     ├─ engine.js         Quản lý runtime: dò cấu hình / bật tắt giả lập / nghỉ khi rảnh
+│     ├─ sharer.js         Đồng bộ hai chiều thư mục chia sẻ Windows ↔ Android
+│     ├─ installer.js      Luồng cài đặt APK
+│     └─ store.js          Lưu danh sách app và cài đặt người dùng
+├─ engine/                 Thư mục tải runtime (emulator / system-images / platform-tools)
+├─ tools/platform-tools/   Chỗ đặt ADB rời
+├─ test/                   Kiểm thử đơn vị + kiểm thử Electron + kiểm tra giao diện đa ngôn ngữ
+├─ build/                  Script đóng gói, tài nguyên Store và cấu hình bộ cài NSIS
+└─ scripts/assoc.js        Lệnh bật/tắt gắn đuôi .apk
 ```
 
-## 命令行
+## Dòng lệnh (CLI)
 
 ```
-ApkStart.exe                      打开主界面
-ApkStart.exe <路径\to.apk>        安装 APK
-ApkStart.exe --launch <包名>      直接启动应用（桌面快捷方式使用此参数）
+ApkStart.exe                      Mở màn hình chính
+ApkStart.exe <đường-dẫn\app.apk>  Cài đặt file APK
+ApkStart.exe --launch <tên-gói>   Mở thẳng app (shortcut Desktop dùng cờ này)
 ```
 
-## 测试
+## Kiểm thử (Test)
 
 ```powershell
-npm test                                   # 纯 Node 单元测试 + 引擎链路测试（不需要网络）
-npm run test:boot                          # 真实引导测试：用 61MB Alpine guest 验证 QEMU 参数/建盘/优雅关机
-npm run selftest                           # 运行时自检：装好 Android 后一键验证 安装→启动→截图→共享目录
-electron test/electron-integration.js      # ICO / 快捷方式集成测试
-electron . --smoke test\shot.png           # 启动应用并截图（界面冒烟）
+npm test                                   # Toàn bộ kiểm thử Node + kiểm thử luồng engine (không cần mạng)
+npm run test:i18n                          # Kiểm tra đủ khóa & placeholder cho 5 bộ ngôn ngữ chính
+npm run i18n:check                         # Kiểm tra nhất quán từ điển i18n
+npm run test:i18n:ui                       # Mở Electron kiểm tra chuyển 8 ngôn ngữ, không tràn giao diện
+npm run test:boot                          # Thử khởi động QEMU thật bằng image Alpine 61 MB
+npm run selftest                           # Tự kiểm tra sau khi cài xong Android: cài → mở → chụp hình → chia sẻ file
+electron test/electron-integration.js      # Kiểm thử tạo ICO và shortcut .lnk
+electron . --smoke test\shot.png           # Mở app và chụp ảnh màn hình giao diện
 ```
 
-`npm run selftest` 是装好系统后的「验收命令」——它会对当前设备依次检查 adb 连接、
-Android 版本、freeform 支持、共享目录双向同步，加 `--apk 某应用.apk` 还会完整走一遍
-安装 → 独立窗口启动 → 前台确认 → 截图。
+Lệnh `npm run selftest` dùng để kiểm tra tổng thể sau khi đã thiết lập xong Android — tự kiểm tra kết nối ADB, bản Android, chế độ cửa sổ tự do và đồng bộ hai chiều (thêm `--apk app.apk` để thử trọn quy trình cài và mở app).
 
-## 设计取舍（诚实说明）
+## Những giới hạn thực tế
 
-- **不是从零实现的 hypervisor**：安卓内核、GPU 转译、ART 运行时是数年级别的工程，本项目选择站在 AOSP/QEMU/adb 的肩膀上，把工程量集中在「原生应用级体验」上——这正是应用宝电脑版、Google Play Games PC 版等产品共同的架构思路。
-- **共享目录是同步而非挂载**：Windows 无 root 时无法在安卓侧挂载 NTFS 目录，采用秒级双向同步达到同等体验。
-- **ARM-only 应用 / 字节系应用**：设置里开启「ARM 兼容模式」即可切换到 **Android 14（API 34）Google Play 镜像**（内置新版 ndk_translation 翻译层），仅含 ARM 原生库的应用可以安装运行。**实测红果免费短剧（com.phoenix.read，arm64-v8a-only）可正常安装、进入推荐流并播放视频**——旧版 API 30 镜像上会因字节系自带非标准 signal handler 触发翻译层保护性断言（`DoBadTrampoline` SIGABRT），Android 14 镜像的新版翻译层已修复。个别应用自带更深的反模拟检测（如强制校验真实传感器/基带），仍可能受限；安装失败或启动崩溃时 ApkStart 会给出中文说明。
+- **Không tự viết hypervisor từ con số 0**: Dự án đứng trên nền AOSP / QEMU / ADB và tập trung tối ưu trải nghiệm mở app như phần mềm Windows.
+- **Thư mục chia sẻ dùng đồng bộ thay vì gắn ổ trực tiếp**: Do Windows không mount thẳng NTFS vào Android khi chưa có quyền đặc biệt, app dùng cơ chế đồng bộ hai chiều liên tục.
+- **App chỉ có thư viện ARM (ARM-only)**: Bật **Chế độ tương thích ARM** trong Cài đặt để dùng **Android 14 (API 34) Google Play** (có sẵn bộ dịch mã `ndk_translation` mới), chạy được cả các app chỉ biên dịch cho ARM. Một số app kiểm tra chống giả lập quá gắt (đòi cảm biến thật / baseband) vẫn có thể bị chặn; khi lỗi ApkStart sẽ hiện thông báo hướng dẫn bằng tiếng Việt.
 
-| 兼容模式下运行红果免费短剧（Android 14 · AEHD 硬件加速） |
+| Chạy app ARM ở chế độ tương thích (Android 14 · Tăng tốc AEHD) |
 |:---:|
-| ![红果短剧在 ApkStart 兼容模式运行](docs/images/compat-hongguo-playing.png) |
+| ![App chạy ở chế độ tương thích trên ApkStart](docs/images/compat-hongguo-playing.png) |
 
-### 提示「未启用硬件加速」怎么办
+### Cách xử lý khi báo "Chưa bật tăng tốc phần cứng"
 
-安卓模拟器在 Windows 上只有两条加速路：
+Trên Windows, giả lập Android có 2 cách tăng tốc:
 
-| 方式 | 是什么 | 谁需要管理员 | 装完要重启吗 |
+| Cách | Là gì | Khi nào cần quyền Admin | Có cần khởi động lại máy không |
 |---|---|---|---|
-| **WHPX** | Windows 自带功能「Windows 虚拟机监控程序平台」 | 开这个功能时 | 要 |
-| **AEHD** | Google 自家内核驱动 | 装驱动时 | 不用 |
+| **WHPX** | Tính năng có sẵn của Windows ("Windows Hypervisor Platform") | Lúc bật tính năng | Có |
+| **AEHD** | Driver nhân do Google phát hành | Lúc cài driver | Không |
 
-- **安装版 / 便携版**：设置 → 环境自检 → 「未启用硬件加速」右侧点**修复**，会弹一次 UAC，自动开 WHPX；如果开不起来（系统不支持 / 你点了否），会自动改装 AEHD 驱动。
-- **微软商店（MSIX）版**：商店应用**不能自行提权**，所以点「修复」会直接帮你打开「启用或关闭 Windows 功能」对话框，勾选
-  **「Windows 虚拟机监控程序平台」**（英文 HypervisorPlatform），确定后**重启电脑**一次即可。
+- **Bản cài đặt EXE / Bản chạy liền**: Vào **Cài đặt → Kiểm tra & sửa lỗi**, bấm **Sửa** cạnh mục báo chưa bật tăng tốc phần cứng — app sẽ xin quyền UAC để tự bật WHPX, nếu máy không hỗ trợ sẽ tự chuyển sang cài driver AEHD.
+- **Bản Microsoft Store (MSIX)**: App từ Store không tự xin quyền Admin được, nên nút **Sửa** sẽ mở bảng **Turn Windows features on or off**; bạn chỉ cần tick **Windows Hypervisor Platform**, bấm OK rồi **khởi động lại máy**.
 
-  也可以自己用管理员 PowerShell 跑：
+  Hoặc tự chạy bằng PowerShell (quyền Administrator):
 
   ```powershell
   dism /online /enable-feature /featurename:HypervisorPlatform /all /norestart
   dism /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
   ```
 
-> 注意别只开「虚拟机平台（VirtualMachinePlatform）」——那是 WSL2 要用的，模拟器要的是
-> **「虚拟机监控程序平台（HypervisorPlatform）」**。只开前者，`emulator -accel-check` 依然会说不可用。
->
-> 没加速也能跑（纯软件模拟），只是开机会慢到几分钟——这也是应用里那条提示的目的，
-> 不是启动失败。
+> Lưu ý đừng chỉ bật mỗi `Virtual Machine Platform` (cái đó của WSL2); giả lập cần **Windows Hypervisor Platform** (`HypervisorPlatform`). Nếu máy không có tăng tốc vẫn chạy được bằng CPU thuần, chỉ là lúc bật máy ảo sẽ mất vài phút.
 
-### 桌面图标不对 / 显示成 ApkStart 的图标怎么办
+### Cách xử lý khi shortcut ngoài Desktop bị mất hoặc sai biểu tượng
 
-每个安卓应用的桌面快捷方式都应该用它**自己的图标**（安装时从 APK 里解出来存到
-`%APPDATA%\apkstart\icons\<包名>.ico`）。如果显示成了 ApkStart 的绿色播放键，或者干脆是空白图标：
+Mỗi app cài xong đều lưu icon riêng tại `%APPDATA%\apkstart\icons\<tên-gói>.ico`. Nếu thấy shortcut đổi thành icon của ApkStart hoặc bị trắng (thường do di chuyển thư mục bản chạy liền sang chỗ khác):
 
-1. **设置 → 系统集成 → 重建快捷方式**（会把桌面和开始菜单的快捷方式按当前应用清单重写一遍，
-   连同图标和任务栏身份一起修好）；
-2. 还不行就删掉那个快捷方式，在 ApkStart 里右键应用 → 重新创建快捷方式/重装一次。
+1. Vào **Cài đặt → Tích hợp & file → Tạo lại shortcut** (tạo lại đầy đủ shortcut ở Desktop và Start Menu kèm icon và định danh Taskbar);
+2. Nếu vẫn lỗi, xóa shortcut cũ rồi chuột phải vào app trong ApkStart chọn tạo lại shortcut hoặc cài lại APK.
 
-> 为什么会坏：早期版本整理图标时把这些 `.lnk` 图标的 `IconLocation` 统一指向了 ApkStart 的品牌图；
-> 另外把便携版整个目录挪到别处后，`.lnk` 里记的绝对路径也会失效。重建一次即可。
->
-> 顺带说一句：每个应用的快捷方式都带自己的 AppUserModelID，
-> 所以**固定到任务栏**后，任务栏按钮和固定项用的是同一个应用图标，不会混成 ApkStart。
+> Mỗi shortcut mang mã `AppUserModelID` riêng nên khi ghim lên Taskbar, nút app sẽ đứng tách biệt và giữ đúng icon của app đó.
 
-### 为什么我的 `adb devices` 看不到这台安卓设备
+### Vì sao gõ `adb devices` ở máy lại không thấy thiết bị của ApkStart
 
-ApkStart 的 adb 服务跑在**专用端口 5044**，和系统里你自己的 adb（5037）完全隔开 —— 这样你的 Android Studio / scrcpy 不会跟它抢设备，它也不会误杀你手动开的模拟器。
+Dịch vụ ADB của ApkStart chạy ở **cổng riêng 5044**, tách biệt hoàn toàn với cổng mặc định `5037` của Windows để không đụng độ với Android Studio hay `scrcpy`.
 
-要用命令行连它：
+Muốn kết nối bằng dòng lệnh:
 
 ```powershell
 $env:ANDROID_ADB_SERVER_PORT = 5044
-adb devices              # 会看到 emulator-5554
+adb devices              # Sẽ thấy emulator-5554
 ```
 
-⚠️ **不要**对着 `5555` 端口手动 `adb connect`：Play 版系统镜像会弹「允许 USB 调试吗」的系统对话框，而且它会盖在正在运行的安卓应用上，看起来像是程序出了问题。
+⚠️ **Không** chạy tay `adb connect` vào cổng `5555`: image Google Play sẽ bật hộp thoại hệ thống "Cho phép gỡ lỗi USB?" che ngay lên màn hình app đang chạy.
 
-## 关于作者
+## Tác giả & Bản Việt hóa
 
-ApkStart 由 **RoutineMiku** 开发维护。
+- **Tác giả gốc**: **RoutineMiku** — GitHub: <https://github.com/RoutineMiku/apkstart>
+- **Kho lưu trữ & bản Việt hóa này**: <https://github.com/okhayko/apkstart>
 
-- GitHub：<https://github.com/RoutineMiku/apkstart>
-- 微信公众号：扫码关注
-
-<p align="center"><img src="docs/images/brand.png" alt="关于面板：公众号二维码与项目链接" width="560" /></p>
+<p align="center"><img src="docs/images/brand.png" alt="Thông tin tác giả gốc và mã QR" width="560" /></p>
 
 <p align="center"><i>Powered by <b>RoutineMiku</b></i></p>
 
-## 参与贡献
+## Đóng góp
 
-欢迎 Issue / PR。壳层保持零第三方依赖，提交前请跑 `npm test`；细节见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+Hoan nghênh mọi Issue và Pull Request. Phần vỏ Electron giữ nguyên nguyên tắc không phụ thuộc thư viện ngoài nặng; trước khi gửi PR hãy chạy `npm test` (xem thêm [CONTRIBUTING.md](CONTRIBUTING.md)).
 
-## 许可证
+## Giấy phép
 
-[MIT](LICENSE)。发行包只含 ApkStart 自身代码与 Electron 运行时，不分发安卓系统镜像、QEMU 二进制或 Google 组件；这些由用户本机首次启动时从官方源按需下载，遵循各自的许可协议。
+Phát hành theo giấy phép [MIT](LICENSE). Gói phát hành chỉ chứa mã nguồn ApkStart và runtime Electron, không phân phối sẵn file image Android, file nhị phân QEMU hay thành phần của Google — các thành phần này được tải trực tiếp từ nguồn chính thức ở lần chạy đầu tiên và tuân theo điều khoản riêng của từng bên.

@@ -133,7 +133,7 @@ const read = (...p) => fs.readFileSync(path.join(__dirname, '..', ...p), 'utf8')
   });
 
   test('四语种都有数据目录告警文案', () => {
-    for (const loc of ['zh-CN', 'en', 'pt-BR', 'ru']) {
+    for (const loc of ['zh-CN', 'en', 'pt-BR', 'ru', 'vi']) {
       const j = JSON.parse(read('src', 'locales', `${loc}.json`));
       for (const k of ['store.dataDir.driveGone.title', 'store.dataDir.driveGone.detail',
         'store.dataDir.folderGone.title', 'store.dataDir.folderGone.detail']) {

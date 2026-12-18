@@ -75,7 +75,7 @@ const LOCALIZED_ERROR_TOPICS = {
   'engine.adbUnauthorized.hint': 'adb',
 };
 function topicForLocalizedError(text) {
-  for (const locale of ['zh-CN', 'en', 'pt-BR', 'ru']) {
+  for (const locale of ['zh-CN', 'en', 'pt-BR', 'ru', 'vi']) {
     const catalog = getCatalog(locale);
     for (const [key, topic] of Object.entries(LOCALIZED_ERROR_TOPICS)) {
       const pattern = catalog[key].split(/\{\d+\}/g)
@@ -155,9 +155,11 @@ function resolve(payload) {
   };
 }
 
-/** 手册文件：简体中文用 manual.html，其余界面语言（含 pt-BR）用英文版 manual.en.html */
+/** 手册文件：简体中文用 manual.html，越南语用 manual.vi.html，其余界面语言（含 pt-BR）用英文版 manual.en.html */
 function fileForLocale(locale) {
-  return locale === 'zh-CN' ? 'manual.html' : 'manual.en.html';
+  if (locale === 'zh-CN') return 'manual.html';
+  if (locale === 'vi') return 'manual.vi.html';
+  return 'manual.en.html';
 }
 
 module.exports = { TOPICS, ISSUE_MAP, topicForIssue, topicForError, topicByText, resolve, fileForLocale };

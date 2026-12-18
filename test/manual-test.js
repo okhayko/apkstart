@@ -218,6 +218,7 @@ test('English manual has no Han characters or CJK punctuation outside id/href an
 
 test('manual file follows the UI locale and main.js uses it with a zh fallback', () => {
   assert(manual.fileForLocale('zh-CN') === 'manual.html', 'zh-CN should use manual.html');
+  assert(manual.fileForLocale('vi') === 'manual.vi.html', 'vi should use manual.vi.html');
   for (const l of ['en', 'pt-BR']) assert(manual.fileForLocale(l) === 'manual.en.html', `${l} should use manual.en.html`);
   const main = fs.readFileSync(path.join(ROOT, 'src', 'main.js'), 'utf8');
   assert(/manual\.fileForLocale\(resolveLocale\(i18n\.getLanguage\(\)\)\)/.test(main),
@@ -225,9 +226,33 @@ test('manual file follows the UI locale and main.js uses it with a zh fallback',
   assert(/existsSync\(manualFile\)[\s\S]{0,80}'manual\.html'/.test(main), 'main.js lacks the manual.html fallback');
 });
 
+const htmlVi = fs.readFileSync(path.join(ROOT, 'src/ui/manual.vi.html'), 'utf8');
+test('Vietnamese manual matches ids, structure, and has no CJK outside id/href', () => {
+  assert(JSON.stringify(idsOf(htmlVi)) === JSON.stringify(idsOf(html)), 'vi id lists differ');
+  for (const topic of Object.values(manual.TOPICS)) {
+    assert(htmlVi.includes(`id="${topic.anchor}"`), `${topic.id} anchor ${topic.anchor} missing in manual.vi.html`);
+  }
+  const counts = (s) => {
+    const out = {};
+    for (const tag of ['h2', 'h3', 'table', 'pre', 'blockquote']) {
+      out[tag] = (s.match(new RegExp(`<${tag}[ >]`, 'g')) || []).length;
+    }
+    return out;
+  };
+  const a = counts(html);
+  const b = counts(htmlVi);
+  for (const tag of ['h2', 'h3', 'table', 'pre']) {
+    assert(a[tag] === b[tag], `vi ${tag} count differs: ${a[tag]} vs ${b[tag]}`);
+  }
+  assert(b.blockquote >= a.blockquote - 1, `vi blockquote count too low: ${b.blockquote} vs ${a.blockquote}`);
+  const text = htmlVi.replace(/\sid="[^"]*"/g, ' id=""').replace(/\shref="#[^"]*"/g, ' href="#"');
+  assert(!/[㐀-䶿一-鿿豈-﫿]/.test(text), 'Vietnamese manual has Han characters');
+  assert(!/[　-〿＀-￯]/.test(text), 'Vietnamese manual has CJK or full-width punctuation');
+});
+
 test('localized launch errors keep ARM and ADB tutorial routing', () => {
   const { getCatalog, format } = require('../src/core/i18n');
-  for (const locale of ['zh-CN', 'en', 'pt-BR', 'ru']) {
+  for (const locale of ['zh-CN', 'en', 'pt-BR', 'ru', 'vi']) {
     const catalog = getCatalog(locale);
     for (const key of ['adb.launch.antiEmulator', 'adb.launch.translationCrash', 'adb.launch.missingNativeLib']) {
       const error = format(catalog[key], ['org.example.app']);

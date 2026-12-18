@@ -112,7 +112,7 @@ app.whenReady().then(async () => {
       nodeIntegration: false, sandbox: false, additionalArguments: ['--splash-test'],
     } });
     splash.webContents.on('console-message', (_event, level, message) => { if (level === 3) errors.push(message); });
-    for (const next of ['pt-BR', 'en', 'ru', 'zh-CN']) {
+    for (const next of ['pt-BR', 'en', 'ru', 'zh-CN', 'vi']) {
       locale = next;
       for (const isBundled of [false, true]) {
         bundled = isBundled;
